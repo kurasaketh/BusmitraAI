@@ -1,0 +1,49 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Station staff | BusMitra</title><link rel="stylesheet" href="/assets/style.css"></head>
+<body><main class="wrap admin"><a href="/">← BusMitra</a><div class="line"><h1>Station staff</h1></div>
+<p>Update the daily CSV and connected traveller screens. Save and close external editors first.</p>
+<form id="editor">
+<label>Staff token<input type="password" autocomplete="off" required id="token"></label>
+<label>Bus service<select id="number" required></select></label>
+<p id="current"></p>
+<label>New platform<input id="platform" type="number" min="1" max="16" required></label>
+<label>Service status<select id="status"><option value="available">Available</option><option value="delayed">Delayed</option><option value="cancelled">Cancelled</option><option value="unavailable">Unavailable</option></select></label>
+<label>At station<input type="time" id="station_arrival_time" required></label>
+<label>Departure<input type="time" id="departure_time" required></label>
+<label>Destination arrival<input type="time" id="arrival_time" required></label>
+<label>Arrival day<select id="arrival_day_offset"><option value="0">Same day</option><option value="1">Next day</option></select></label>
+<button class="primary">Save changes</button></form>
+<p role="status" id="notice"></p></main>
+<script>
+const $=id=>document.getElementById(id);
+let rows=[];
+const keys=['status','station_arrival_time','departure_time','arrival_time','arrival_day_offset'];
+function show(){
+ const r=rows.find(r=>r.bus_number===$('number').value);
+ if(r){$('platform').value=r.platform_number;for(const k of keys)$(k).value=r[k]}
+ $('current').textContent=r?'Current platform '+r.platform_number:'';
+}
+async function load(){
+ const keep=$('number').value;
+ const r=await fetch('/api/schedule');const snapshot=await r.json();rows=snapshot.buses;
+ if(snapshot.csv_error)$('notice').textContent='CSV import failed. '+snapshot.csv_error;
+ $('number').replaceChildren(...rows.map(b=>new Option(b.bus_number+' · '+b.destination+' · '+b.departure_time,b.bus_number)));
+ if(keep)$('number').value=keep;
+ show();
+}
+$('number').onchange=show;
+$('editor').onsubmit=async e=>{
+ e.preventDefault();
+ try{
+ const record=rows.find(b=>b.bus_number===$('number').value);
+ const body={};
+ if(record.platform_number!==Number($('platform').value))body.platform=Number($('platform').value);
+ for(const k of keys)if(String(record[k])!==$(k).value)body[k]=$(k).value;
+ if(!Object.keys(body).length){$('notice').textContent='No changes selected.';return}
+ const r=await fetch('/api/admin/'+$('number').value,{method:'PUT',headers:{'Content-Type':'application/json',Authorization:'Bearer '+$('token').value},body:JSON.stringify(body)});
+ const v=await r.json();
+ $('notice').textContent=r.ok?v.bus_number+' saved. '+v.status+' · '+v.departure_time+' · Platform '+v.platform_number:v.detail;
+ if(r.ok)await load();
+ }catch{$('notice').textContent='Cannot reach the station server. Refresh and check before retrying.'}
+};
+load().catch(()=>$('notice').textContent='Connect to the station server to make changes.');
+</script></body></html>

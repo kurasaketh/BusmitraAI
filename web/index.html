@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BusMitra — MGBS Hyderabad</title><meta name="theme-color" content="#083f3d">
+<link rel="stylesheet" href="/assets/style.css"><script defer src="/assets/app.js"></script></head>
+<body><script defer src="/assets/updates.js"></script><script defer src="/assets/guide.js"></script><script defer src="/assets/playback.js"></script><script defer src="/assets/voice.js"></script>
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="bus" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="16" rx="4"/><path d="M4 12h16M8 19v2m8-2v2M8 8h8M8 15.5h.2m7.6 0h.2"/></symbol>
+<symbol id="mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+<symbol id="speaker" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 8q4 4 0 8M19 5q7 7 0 14"/></symbol>
+<symbol id="go" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="upload" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5"/></symbol>
+</defs></svg>
+<header><nav class="wrap"><a href="/" class="brand"><span><svg><use href="#bus"/></svg></span>BusMitra</a>
+<div class="tools"><button id="theme" aria-pressed="false">☾</button><button id="size" aria-pressed="false">A+</button><button id="contrast" aria-pressed="false">◐</button>
+<select id="lang" aria-label="Language / భాష / भाषा"><option value="en">English</option><option value="te">తెలుగు</option><option value="hi">हिन्दी</option></select></div></nav></header>
+<main class="wrap">
+<section class="hero">
+<div class="scene" aria-hidden="true"></div>
+<div class="intro"><div class="loc"><svg><use href="#pin"/></svg><span data-t="station"></span></div>
+<h1 data-t="title"></h1>
+<p data-t="intro"></p></div>
+<form id="search"><div class="bar"><svg><use href="#pin"/></svg><input id="query" maxlength="400" required autocomplete="off" dir="auto"><button class="primary" id="find"><span data-t="find"></span><svg><use href="#go"/></svg></button></div>
+<div class="voicebar"><button type="button" id="talk"><svg><use href="#mic"/></svg><span id="voiceLabel"></span></button>
+<button type="button" id="uploadBtn"><svg><use href="#upload"/></svg><span data-t="upload"></span></button>
+<input id="audio" type="file" accept=".wav,.mp3,.ogg,.flac,.aac,.aiff" hidden>
+<label><input type="checkbox" id="auto"><span data-t="auto"></span></label></div></form>
+<small id="privacy" style="display:block;margin-top:9px;color:var(--muted)"></small></section>
+<div id="state"><span id="sync" role="status"></span><span id="engine"></span></div>
+<div id="invalid" role="alert" hidden class="warning"></div><div id="alarm" hidden></div><div id="reminderNote" role="alert"></div><div id="notice" role="alert"></div><div id="activity" role="status"></div>
+<section id="answer" hidden tabindex="-1"></section>
+<details id="history" hidden><summary data-t="alert"></summary><div id="log"></div></details><section id="popular"><div class="line"><h2 data-t="popular"></h2><button id="more"></button></div><div class="chips" id="places"></div></section>
+<section id="board"><div class="line"><h2 data-t="board"></h2><time id="time"></time></div><div id="upcoming"></div></section>
+<footer><span data-t="disclaimer"></span><a href="/admin" data-t="admin"></a></footer>
+</main></body></html>
